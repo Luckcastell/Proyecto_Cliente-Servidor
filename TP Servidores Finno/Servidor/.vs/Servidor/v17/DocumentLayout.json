@@ -1,9 +1,9 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\lucac\\Escritorio\\TP Servidores Finno\\Servidor\\",
+  "WorkspaceRootPath": "C:\\Users\\lucac\\Escritorio\\Nueva carpeta\\Portfolio\\Proyecto_Cliente-Servidor\\TP Servidores Finno\\Servidor\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{10AF9A2B-9C6F-40D3-8E80-6DC1B623541F}|Servidor\\Servidor.csproj|c:\\users\\lucac\\escritorio\\tp servidores finno\\servidor\\servidor\\servidor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{10AF9A2B-9C6F-40D3-8E80-6DC1B623541F}|Servidor\\Servidor.csproj|c:\\users\\lucac\\escritorio\\nueva carpeta\\portfolio\\proyecto_cliente-servidor\\tp servidores finno\\servidor\\servidor\\servidor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{10AF9A2B-9C6F-40D3-8E80-6DC1B623541F}|Servidor\\Servidor.csproj|solutionrelative:servidor\\servidor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -24,11 +24,11 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Servidor.cs",
-              "DocumentMoniker": "C:\\Users\\lucac\\Escritorio\\TP Servidores Finno\\Servidor\\Servidor\\Servidor.cs",
+              "DocumentMoniker": "C:\\Users\\lucac\\Escritorio\\Nueva carpeta\\Portfolio\\Proyecto_Cliente-Servidor\\TP Servidores Finno\\Servidor\\Servidor\\Servidor.cs",
               "RelativeDocumentMoniker": "Servidor\\Servidor.cs",
-              "ToolTip": "C:\\Users\\lucac\\Escritorio\\TP Servidores Finno\\Servidor\\Servidor\\Servidor.cs",
+              "ToolTip": "C:\\Users\\lucac\\Escritorio\\Nueva carpeta\\Portfolio\\Proyecto_Cliente-Servidor\\TP Servidores Finno\\Servidor\\Servidor\\Servidor.cs",
               "RelativeToolTip": "Servidor\\Servidor.cs",
-              "ViewState": "AQIAAE4AAAAAAAAAAADwv1sAAAA9AAAA",
+              "ViewState": "AQIAAAwAAAAAAAAAAAAAAFsAAAA9AAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-21T13:25:46.618Z",
               "EditorCaption": ""

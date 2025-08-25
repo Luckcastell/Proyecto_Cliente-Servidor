@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\lucac\\Escritorio\\TP Servidores Finno\\Cliente\\Cliente\\Cliente.csproj": {}
+    "C:\\Users\\lucac\\Escritorio\\Nueva carpeta\\Portfolio\\Proyecto_Cliente-Servidor\\TP Servidores Finno\\Cliente\\Cliente\\Cliente.csproj": {}
   },
   "projects": {
-    "C:\\Users\\lucac\\Escritorio\\TP Servidores Finno\\Cliente\\Cliente\\Cliente.csproj": {
+    "C:\\Users\\lucac\\Escritorio\\Nueva carpeta\\Portfolio\\Proyecto_Cliente-Servidor\\TP Servidores Finno\\Cliente\\Cliente\\Cliente.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\lucac\\Escritorio\\TP Servidores Finno\\Cliente\\Cliente\\Cliente.csproj",
+        "projectUniqueName": "C:\\Users\\lucac\\Escritorio\\Nueva carpeta\\Portfolio\\Proyecto_Cliente-Servidor\\TP Servidores Finno\\Cliente\\Cliente\\Cliente.csproj",
         "projectName": "Cliente",
-        "projectPath": "C:\\Users\\lucac\\Escritorio\\TP Servidores Finno\\Cliente\\Cliente\\Cliente.csproj",
+        "projectPath": "C:\\Users\\lucac\\Escritorio\\Nueva carpeta\\Portfolio\\Proyecto_Cliente-Servidor\\TP Servidores Finno\\Cliente\\Cliente\\Cliente.csproj",
         "packagesPath": "C:\\Users\\lucac\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\lucac\\Escritorio\\TP Servidores Finno\\Cliente\\Cliente\\obj\\",
+        "outputPath": "C:\\Users\\lucac\\Escritorio\\Nueva carpeta\\Portfolio\\Proyecto_Cliente-Servidor\\TP Servidores Finno\\Cliente\\Cliente\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\lucac\\AppData\\Roaming\\NuGet\\NuGet.Config",

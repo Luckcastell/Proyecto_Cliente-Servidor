@@ -12,3 +12,18 @@ C:\Users\lucac\Escritorio\TP Servidores Finno\Servidor\Servidor\obj\Debug\net8.0
 C:\Users\lucac\Escritorio\TP Servidores Finno\Servidor\Servidor\obj\Debug\net8.0\Servidor.pdb
 C:\Users\lucac\Escritorio\TP Servidores Finno\Servidor\Servidor\obj\Debug\net8.0\Servidor.genruntimeconfig.cache
 C:\Users\lucac\Escritorio\TP Servidores Finno\Servidor\Servidor\obj\Debug\net8.0\ref\Servidor.dll
+C:\Users\lucac\Escritorio\Nueva carpeta\Portfolio\Proyecto_Cliente-Servidor\TP Servidores Finno\Servidor\Servidor\bin\Debug\net8.0\Servidor.exe
+C:\Users\lucac\Escritorio\Nueva carpeta\Portfolio\Proyecto_Cliente-Servidor\TP Servidores Finno\Servidor\Servidor\bin\Debug\net8.0\Servidor.deps.json
+C:\Users\lucac\Escritorio\Nueva carpeta\Portfolio\Proyecto_Cliente-Servidor\TP Servidores Finno\Servidor\Servidor\bin\Debug\net8.0\Servidor.runtimeconfig.json
+C:\Users\lucac\Escritorio\Nueva carpeta\Portfolio\Proyecto_Cliente-Servidor\TP Servidores Finno\Servidor\Servidor\bin\Debug\net8.0\Servidor.dll
+C:\Users\lucac\Escritorio\Nueva carpeta\Portfolio\Proyecto_Cliente-Servidor\TP Servidores Finno\Servidor\Servidor\bin\Debug\net8.0\Servidor.pdb
+C:\Users\lucac\Escritorio\Nueva carpeta\Portfolio\Proyecto_Cliente-Servidor\TP Servidores Finno\Servidor\Servidor\obj\Debug\net8.0\Servidor.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\lucac\Escritorio\Nueva carpeta\Portfolio\Proyecto_Cliente-Servidor\TP Servidores Finno\Servidor\Servidor\obj\Debug\net8.0\Servidor.AssemblyInfoInputs.cache
+C:\Users\lucac\Escritorio\Nueva carpeta\Portfolio\Proyecto_Cliente-Servidor\TP Servidores Finno\Servidor\Servidor\obj\Debug\net8.0\Servidor.AssemblyInfo.cs
+C:\Users\lucac\Escritorio\Nueva carpeta\Portfolio\Proyecto_Cliente-Servidor\TP Servidores Finno\Servidor\Servidor\obj\Debug\net8.0\Servidor.csproj.CoreCompileInputs.cache
+C:\Users\lucac\Escritorio\Nueva carpeta\Portfolio\Proyecto_Cliente-Servidor\TP Servidores Finno\Servidor\Servidor\obj\Debug\net8.0\Servidor.sourcelink.json
+C:\Users\lucac\Escritorio\Nueva carpeta\Portfolio\Proyecto_Cliente-Servidor\TP Servidores Finno\Servidor\Servidor\obj\Debug\net8.0\Servidor.dll
+C:\Users\lucac\Escritorio\Nueva carpeta\Portfolio\Proyecto_Cliente-Servidor\TP Servidores Finno\Servidor\Servidor\obj\Debug\net8.0\refint\Servidor.dll
+C:\Users\lucac\Escritorio\Nueva carpeta\Portfolio\Proyecto_Cliente-Servidor\TP Servidores Finno\Servidor\Servidor\obj\Debug\net8.0\Servidor.pdb
+C:\Users\lucac\Escritorio\Nueva carpeta\Portfolio\Proyecto_Cliente-Servidor\TP Servidores Finno\Servidor\Servidor\obj\Debug\net8.0\Servidor.genruntimeconfig.cache
+C:\Users\lucac\Escritorio\Nueva carpeta\Portfolio\Proyecto_Cliente-Servidor\TP Servidores Finno\Servidor\Servidor\obj\Debug\net8.0\ref\Servidor.dll

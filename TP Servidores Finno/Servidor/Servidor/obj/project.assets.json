@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\lucac\\Escritorio\\TP Servidores Finno\\Servidor\\Servidor\\Servidor.csproj",
+      "projectUniqueName": "C:\\Users\\lucac\\Escritorio\\Nueva carpeta\\Portfolio\\Proyecto_Cliente-Servidor\\TP Servidores Finno\\Servidor\\Servidor\\Servidor.csproj",
       "projectName": "Servidor",
-      "projectPath": "C:\\Users\\lucac\\Escritorio\\TP Servidores Finno\\Servidor\\Servidor\\Servidor.csproj",
+      "projectPath": "C:\\Users\\lucac\\Escritorio\\Nueva carpeta\\Portfolio\\Proyecto_Cliente-Servidor\\TP Servidores Finno\\Servidor\\Servidor\\Servidor.csproj",
       "packagesPath": "C:\\Users\\lucac\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\lucac\\Escritorio\\TP Servidores Finno\\Servidor\\Servidor\\obj\\",
+      "outputPath": "C:\\Users\\lucac\\Escritorio\\Nueva carpeta\\Portfolio\\Proyecto_Cliente-Servidor\\TP Servidores Finno\\Servidor\\Servidor\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\lucac\\AppData\\Roaming\\NuGet\\NuGet.Config",
