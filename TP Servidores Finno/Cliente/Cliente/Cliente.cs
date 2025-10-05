@@ -3,12 +3,23 @@ using System.Collections.Generic;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 
 class Cliente
 {
     const int PUERTO = 1234;
     const string PALABRA_ENVIO = "Cambio";
     const string PALABRA_FIN = "Fuera";
+
+    static readonly object candadoConsola = new object();
+    static void EscribirSeguro(string texto)
+    {
+        lock (candadoConsola) Console.WriteLine(texto);
+    }
+
+    // Para detectar mensajes completos recibidos (broadcasts)
+    static readonly Regex RegexMensaje = new Regex(@"(?ms)(.+?)\r?\nCambio\r?\n", RegexOptions.Compiled);
 
     static void Main(string[] args)
     {
@@ -27,9 +38,9 @@ class Cliente
         try
         {
             socket.Connect(IPAddress.Parse(ipServidor), PUERTO);
-            Console.WriteLine($"[CLIENTE] Conectado a {ipServidor}:{PUERTO}");
+            EscribirSeguro($"[CLIENTE] Conectado a {ipServidor}:{PUERTO}");
 
-            // —— Handshake de usuario con reintentos si está ocupado ——
+            // —— Handshake de usuario con reintentos si está ocupado/invalidado ——
             while (true)
             {
                 Console.Write("Nombre de usuario: ");
@@ -40,34 +51,37 @@ class Cliente
                 string? resp = LeerLinea(socket);
                 if (resp == null)
                 {
-                    Console.WriteLine("[CLIENTE] Servidor cerró durante el handshake.");
+                    EscribirSeguro("[CLIENTE] Servidor cerró durante el handshake.");
                     return;
                 }
 
                 if (resp.Equals("OK", StringComparison.OrdinalIgnoreCase))
                 {
                     usuario = candidato.Trim();
-                    Console.WriteLine($"[CLIENTE] Usuario aceptado: {usuario}");
+                    EscribirSeguro($"[CLIENTE] Usuario aceptado: {usuario}");
                     break;
                 }
                 else if (resp.Equals("TAKEN", StringComparison.OrdinalIgnoreCase))
                 {
-                    Console.WriteLine("[CLIENTE] Ese nombre ya está en uso. Probá con otro.");
+                    EscribirSeguro("[CLIENTE] Ese nombre ya está en uso. Probá con otro.");
                 }
                 else if (resp.Equals("INVALID", StringComparison.OrdinalIgnoreCase) ||
                          resp.Equals("EXPECT USER", StringComparison.OrdinalIgnoreCase))
                 {
-                    Console.WriteLine("[CLIENTE] Nombre inválido. Intentá de nuevo.");
+                    EscribirSeguro("[CLIENTE] Nombre inválido. Intentá de nuevo (1–25; letras/ñ/tildes, números, _ . -).");
                 }
                 else
                 {
-                    Console.WriteLine($"[CLIENTE] Respuesta inesperada del servidor: {resp}. Intentá de nuevo.");
+                    EscribirSeguro($"[CLIENTE] Respuesta inesperada del servidor: {resp}. Intentá de nuevo.");
                 }
             }
 
-            Console.WriteLine("\nEscribí tu mensaje en varias líneas.");
-            Console.WriteLine($"Para ENVIAR, escribí '{PALABRA_ENVIO}' en una línea sola.");
-            Console.WriteLine($"Si el cuerpo termina con '{PALABRA_FIN}', se cierra la conexión.\n");
+            // —— Arranca el lector en segundo plano (ACK + broadcasts) ——
+            IniciarLector(socket);
+
+            EscribirSeguro("\nEscribí tu mensaje en varias líneas.");
+            EscribirSeguro($"Para ENVIAR, escribí '{PALABRA_ENVIO}' en una línea sola.");
+            EscribirSeguro($"Si el cuerpo termina con '{PALABRA_FIN}', se cierra la conexión.\n");
 
             var lineas = new List<string>();
 
@@ -90,26 +104,11 @@ class Cliente
                     byte[] bytes = Encoding.UTF8.GetBytes(paquete);
                     socket.Send(bytes);
 
-                    // Leer ACK (opcional)
-                    try
-                    {
-                        socket.ReceiveTimeout = 5000; // 5 s para ACK
-                        byte[] buf = new byte[256];
-                        int n = socket.Receive(buf);
-                        if (n > 0)
-                        {
-                            string ack = Encoding.UTF8.GetString(buf, 0, n);
-                            Console.WriteLine($"[SERVIDOR] {ack.TrimEnd()}");
-                        }
-                    }
-                    catch (SocketException ex) when (ex.SocketErrorCode == SocketError.TimedOut)
-                    {
-                        Console.WriteLine("[SERVIDOR] (sin ACK en 5 s)");
-                    }
+                    // Ya no hacemos Receive bloqueante acá; el lector de fondo mostrará el ACK/broadcast
 
                     if (cuerpo.TrimEnd().EndsWith(PALABRA_FIN, StringComparison.OrdinalIgnoreCase))
                     {
-                        Console.WriteLine("[CLIENTE] Fin solicitado (Fuera).");
+                        EscribirSeguro("[CLIENTE] Fin solicitado (Fuera).");
                         break;
                     }
 
@@ -122,14 +121,78 @@ class Cliente
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"[CLIENTE] Error: {ex.Message}");
+            EscribirSeguro($"[CLIENTE] Error: {ex.Message}");
         }
         finally
         {
             try { socket.Shutdown(SocketShutdown.Both); } catch { }
             try { socket.Close(); } catch { }
-            Console.WriteLine("[CLIENTE] Conexión cerrada.");
+            EscribirSeguro("[CLIENTE] Conexión cerrada.");
         }
+    }
+
+    static void IniciarLector(Socket socket)
+    {
+        Task.Run(() =>
+        {
+            var acumulado = new StringBuilder();
+            var buf = new byte[4096];
+
+            try
+            {
+                while (true)
+                {
+                    int n = socket.Receive(buf);
+                    if (n == 0) break;
+
+                    string chunk = Encoding.UTF8.GetString(buf, 0, n);
+                    acumulado.Append(chunk);
+
+                    // Consumir todo lo procesable (mensajes completos o líneas sueltas como ACK)
+                    while (true)
+                    {
+                        string texto = acumulado.ToString();
+
+                        // 1) ¿Hay un paquete completo terminado en "Cambio"?
+                        var m = RegexMensaje.Match(texto);
+                        if (m.Success)
+                        {
+                            string bloque = m.Groups[1].Value; // "---- usuario ----\n...\n-----------------\n"
+                            EscribirSeguro("\n" + bloque);     // Mostrar el bloque “tal cual”
+                            int consumir = m.Index + m.Length;
+                            acumulado.Remove(0, consumir);
+                            continue; // seguir procesando lo que quede
+                        }
+
+                        // 2) Si no hay paquete, ¿hay al menos una línea completa? (para ACK u otros avisos)
+                        int nl = texto.IndexOf('\n');
+                        if (nl >= 0)
+                        {
+                            string linea = texto.Substring(0, nl);
+                            if (linea.EndsWith("\r")) linea = linea.Substring(0, linea.Length - 1);
+
+                            if (!string.IsNullOrEmpty(linea))
+                            {
+                                if (linea.Equals("RECIBIDO", StringComparison.OrdinalIgnoreCase))
+                                    EscribirSeguro("[SERVIDOR] RECIBIDO");
+                                else
+                                    EscribirSeguro("[SERVIDOR] " + linea);
+                            }
+
+                            acumulado.Remove(0, nl + 1);
+                            continue;
+                        }
+
+                        // No hay nada completo para consumir todavía
+                        break;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                EscribirSeguro("[CLIENTE] Lector finalizado: " + ex.Message);
+            }
+        });
     }
 
     static void EnviarLinea(Socket s, string linea)
