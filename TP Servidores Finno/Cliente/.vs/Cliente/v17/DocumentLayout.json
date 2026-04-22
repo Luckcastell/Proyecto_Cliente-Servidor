@@ -14,11 +14,15 @@
       "DocumentGroups": [
         {
           "DockedHeight": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{269a02dc-6af8-11d3-bdc4-00c04f688e50}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
             },
             {
               "$type": "Document",
@@ -28,7 +32,7 @@
               "RelativeDocumentMoniker": "Cliente\\Cliente.cs",
               "ToolTip": "C:\\Users\\lucac\\Escritorio\\Nueva carpeta\\Portfolio\\Proyecto_Cliente-Servidor\\TP Servidores Finno\\Cliente\\Cliente\\Cliente.cs",
               "RelativeToolTip": "Cliente\\Cliente.cs",
-              "ViewState": "AQIAALgAAAAAAAAAAAAAAL8AAAAEAAAA",
+              "ViewState": "AQIAAJEAAAAAAAAAAAAAAL8AAAAEAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-21T13:23:59.259Z",
               "EditorCaption": ""
